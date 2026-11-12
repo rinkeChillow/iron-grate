@@ -1503,9 +1503,9 @@
           ],
           "expect": [
             {
-              "path": "return",
+              "path": "return.getFluid.getRegistryEntry",
               "op": "contains",
-              "value": "minecraft:water"
+              "value": "/ minecraft:water]"
             }
           ]
         },
@@ -1523,14 +1523,14 @@
           ],
           "expect": [
             {
-              "path": "return",
+              "path": "return.getType.builtInRegistryHolder",
               "op": "contains",
-              "value": "minecraft:water"
+              "value": "/ minecraft:water]"
             }
           ]
         }
       ],
-      "note": "getFluidState is gated with `when` because it is also called constantly for dry grates, including ones left in the world by place.dry. Gated on the incoming state it becomes a real assertion: a waterlogged grate that reports a non-water fluid is a genuine bug and should go red. FluidState.toString renders as Fluid{minecraft:water}[...].",
+      "note": "getFluidState is gated with `when` because it is also called constantly for dry grates, including ones left in the world by place.dry. Gated on the incoming state it becomes a real assertion: a waterlogged grate that reports a non-water fluid is a genuine bug and should go red. FluidState.toString does NOT carry the id (Fluid has no toString: it printed WaterFluid$Still@hash[falling=false] on the first 1.21 run), so the path goes through the fluid's registry entry, whose toString is Reference{ResourceKey[minecraft:fluid / minecraft:water]=...}. The `/ minecraft:water]` match excludes flowing_water.",
       "proves": [
         "field.Properties.WATERLOGGED",
         "field.BlockStateProperties.WATERLOGGED",
