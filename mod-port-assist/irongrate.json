@@ -2096,15 +2096,14 @@
               "path": "arg0",
               "op": "contains",
               "value": "irongrate:iron_grate]"
-            }
-          ],
-          "expect": [
+            },
             {
               "path": "return",
               "op": "equals",
               "value": "1"
             }
-          ]
+          ],
+          "expect": []
         },
         {
           "owner": "net.minecraft.stats.ServerRecipeBook",
@@ -2116,15 +2115,14 @@
               "path": "arg0",
               "op": "contains",
               "value": "irongrate:iron_grate]"
-            }
-          ],
-          "expect": [
+            },
             {
               "path": "return",
               "op": "equals",
               "value": "1"
             }
-          ]
+          ],
+          "expect": []
         },
         {
           "owner": "net.minecraft.server.network.ServerRecipeBook",
@@ -2136,15 +2134,14 @@
               "path": "arg0",
               "op": "contains",
               "value": "irongrate:iron_grate_from_stonecutting"
-            }
-          ],
-          "expect": [
+            },
             {
               "path": "return",
               "op": "equals",
               "value": "1"
             }
-          ]
+          ],
+          "expect": []
         },
         {
           "owner": "net.minecraft.stats.ServerRecipeBook",
@@ -2156,15 +2153,14 @@
               "path": "arg0",
               "op": "contains",
               "value": "irongrate:iron_grate_from_stonecutting"
-            }
-          ],
-          "expect": [
+            },
             {
               "path": "return",
               "op": "equals",
               "value": "1"
             }
-          ]
+          ],
+          "expect": []
         },
         {
           "owner": "net.minecraft.advancement.PlayerAdvancementTracker",
@@ -2176,14 +2172,13 @@
               "path": "arg0",
               "op": "equals",
               "value": "irongrate:recipes/building_blocks/iron_grate"
-            }
-          ],
-          "expect": [
+            },
             {
               "path": "return",
               "op": "true"
             }
-          ]
+          ],
+          "expect": []
         },
         {
           "owner": "net.minecraft.server.PlayerAdvancements",
@@ -2195,14 +2190,13 @@
               "path": "arg0",
               "op": "equals",
               "value": "irongrate:recipes/building_blocks/iron_grate"
-            }
-          ],
-          "expect": [
+            },
             {
               "path": "return",
               "op": "true"
             }
-          ]
+          ],
+          "expect": []
         },
         {
           "owner": "net.minecraft.advancement.PlayerAdvancementTracker",
@@ -2214,14 +2208,13 @@
               "path": "arg0",
               "op": "equals",
               "value": "irongrate:recipes/building_blocks/iron_grate_from_stonecutting"
-            }
-          ],
-          "expect": [
+            },
             {
               "path": "return",
               "op": "true"
             }
-          ]
+          ],
+          "expect": []
         },
         {
           "owner": "net.minecraft.server.PlayerAdvancements",
@@ -2233,14 +2226,13 @@
               "path": "arg0",
               "op": "equals",
               "value": "irongrate:recipes/building_blocks/iron_grate_from_stonecutting"
-            }
-          ],
-          "expect": [
+            },
             {
               "path": "return",
               "op": "true"
             }
-          ]
+          ],
+          "expect": []
         }
       ],
       "proves": [
@@ -2248,7 +2240,7 @@
         "feature.advancement.recipe_unlocked.legacy",
         "feature.advancement.recipe_unlocked.modern"
       ],
-      "note": "Recipe rewards are applied one advancement at a time, so each unlock call carries exactly one recipe and returns 1 when newly added. The shaped gate is `irongrate:iron_grate]` - the closing bracket keeps it from also matching `iron_grate_from_stonecutting`; it holds on both the 1.21 form `[irongrate:iron_grate]` and the 1.21.2+ form `[ResourceKey[minecraft:recipe / irongrate:iron_grate]]`. Advancement gates use `equals` for the same reason. Already-unlocked worlds return 0/false, hence `setup`."
+      "note": "Recipe rewards are applied one advancement at a time, so each unlock call carries exactly one recipe and returns 1 when newly added. The shaped gate is `irongrate:iron_grate]` - the closing bracket keeps it from also matching `iron_grate_from_stonecutting`; it holds on both the 1.21 form `[irongrate:iron_grate]` and the 1.21.2+ form `[ResourceKey[minecraft:recipe / irongrate:iron_grate]]`. Advancement gates use `equals` for the same reason. Already-unlocked worlds return 0/false, hence `setup`. CHANGED after the 1.21 run: `return equals 1` / `return true` were assertions, which turned the action red (got 0) whenever an already-unlocked recipe was offered again - vanilla does that legitimately, e.g. picking up iron after the toast. They are now part of `when`: only a call that newly unlocks/grants counts, repeats are ignored. A fresh world or `/mpa setup recipe.unlock` makes the newly-unlock happen."
     },
     {
       "id": "craft.result",
@@ -2392,14 +2384,13 @@
               "path": "arg0",
               "op": "equals",
               "value": "irongrate:adventure/iron_grate"
-            }
-          ],
-          "expect": [
+            },
             {
               "path": "return",
               "op": "true"
             }
-          ]
+          ],
+          "expect": []
         },
         {
           "owner": "net.minecraft.server.PlayerAdvancements",
@@ -2411,20 +2402,19 @@
               "path": "arg0",
               "op": "equals",
               "value": "irongrate:adventure/iron_grate"
-            }
-          ],
-          "expect": [
+            },
             {
               "path": "return",
               "op": "true"
             }
-          ]
+          ],
+          "expect": []
         }
       ],
       "proves": [
         "feature.advancement.inventory_changed"
       ],
-      "note": "grantCriterion returns true only the first time, hence `setup`. The /clear matters: inventory_changed only fires on a change, so a grate already held would never re-trigger it."
+      "note": "grantCriterion returns true only the first time, hence `setup`. The /clear matters: inventory_changed only fires on a change, so a grate already held would never re-trigger it. `return true` moved into `when` for the same reason as recipe.unlock: a re-grant attempt on an already-done advancement returns false legitimately and must not count as a failure."
     },
     {
       "id": "mine.drops",
