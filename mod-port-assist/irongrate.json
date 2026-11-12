@@ -1040,6 +1040,365 @@
   ],
   "actions": [
     {
+      "id": "startup.registered",
+      "instruction": "Launch the game. Nothing to do: this is checked while the game loads and should be green on the title screen. A pass stays passed in the progress file, and /mpa reset will not re-fire it - relaunch to check it again.",
+      "judge": "auto",
+      "probes": [
+        {
+          "owner": "net.minecraft.registry.Registry",
+          "member": "register",
+          "descriptor": "(Lnet/minecraft/registry/Registry;Lnet/minecraft/util/Identifier;Ljava/lang/Object;)Ljava/lang/Object;",
+          "versions": "<26.1",
+          "when": [
+            {
+              "path": "arg1",
+              "op": "equals",
+              "value": "irongrate:iron_grate"
+            },
+            {
+              "path": "arg0",
+              "op": "contains",
+              "value": "/ minecraft:block]"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.registry.Registry",
+          "member": "register",
+          "descriptor": "(Lnet/minecraft/registry/Registry;Lnet/minecraft/util/Identifier;Ljava/lang/Object;)Ljava/lang/Object;",
+          "versions": "<26.1",
+          "when": [
+            {
+              "path": "arg1",
+              "op": "equals",
+              "value": "irongrate:iron_grate"
+            },
+            {
+              "path": "arg0",
+              "op": "contains",
+              "value": "/ minecraft:item]"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "nonnull"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.core.Registry",
+          "member": "register",
+          "descriptor": "(Lnet/minecraft/core/Registry;Lnet/minecraft/resources/Identifier;Ljava/lang/Object;)Ljava/lang/Object;",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "arg1",
+              "op": "equals",
+              "value": "irongrate:iron_grate"
+            },
+            {
+              "path": "arg0",
+              "op": "contains",
+              "value": "/ minecraft:block]"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.core.Registry",
+          "member": "register",
+          "descriptor": "(Lnet/minecraft/core/Registry;Lnet/minecraft/resources/Identifier;Ljava/lang/Object;)Ljava/lang/Object;",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "arg1",
+              "op": "equals",
+              "value": "irongrate:iron_grate"
+            },
+            {
+              "path": "arg0",
+              "op": "contains",
+              "value": "/ minecraft:item]"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "nonnull"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.util.Identifier",
+          "member": "of",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/util/Identifier;",
+          "versions": "<26.1",
+          "when": [
+            {
+              "path": "arg0",
+              "op": "equals",
+              "value": "irongrate"
+            },
+            {
+              "path": "arg1",
+              "op": "equals",
+              "value": "iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "equals",
+              "value": "irongrate:iron_grate"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.resources.Identifier",
+          "member": "fromNamespaceAndPath",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/Identifier;",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "arg0",
+              "op": "equals",
+              "value": "irongrate"
+            },
+            {
+              "path": "arg1",
+              "op": "equals",
+              "value": "iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "equals",
+              "value": "irongrate:iron_grate"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.registry.RegistryKey",
+          "member": "of",
+          "descriptor": "(Lnet/minecraft/registry/RegistryKey;Lnet/minecraft/util/Identifier;)Lnet/minecraft/registry/RegistryKey;",
+          "versions": ">=1.21.2 <26.1",
+          "when": [
+            {
+              "path": "arg1",
+              "op": "equals",
+              "value": "irongrate:iron_grate"
+            },
+            {
+              "path": "arg0",
+              "op": "contains",
+              "value": "/ minecraft:block]"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "equals",
+              "value": "ResourceKey[minecraft:block / irongrate:iron_grate]"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.resources.ResourceKey",
+          "member": "create",
+          "descriptor": "(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/Identifier;)Lnet/minecraft/resources/ResourceKey;",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "arg1",
+              "op": "equals",
+              "value": "irongrate:iron_grate"
+            },
+            {
+              "path": "arg0",
+              "op": "contains",
+              "value": "/ minecraft:block]"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "equals",
+              "value": "ResourceKey[minecraft:block / irongrate:iron_grate]"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.block.AbstractBlock$Settings",
+          "member": "registryKey",
+          "descriptor": "(Lnet/minecraft/registry/RegistryKey;)Lnet/minecraft/block/AbstractBlock$Settings;",
+          "versions": ">=1.21.2 <26.1",
+          "when": [
+            {
+              "path": "arg0",
+              "op": "contains",
+              "value": "minecraft:block / irongrate:iron_grate]"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "nonnull"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.world.level.block.state.BlockBehaviour$Properties",
+          "member": "setId",
+          "descriptor": "(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "arg0",
+              "op": "contains",
+              "value": "minecraft:block / irongrate:iron_grate]"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "nonnull"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.item.Item$Settings",
+          "member": "registryKey",
+          "descriptor": "(Lnet/minecraft/registry/RegistryKey;)Lnet/minecraft/item/Item$Settings;",
+          "versions": ">=1.21.2 <26.1",
+          "when": [
+            {
+              "path": "arg0",
+              "op": "contains",
+              "value": "minecraft:item / irongrate:iron_grate]"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "nonnull"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.world.item.Item$Properties",
+          "member": "setId",
+          "descriptor": "(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/item/Item$Properties;",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "arg0",
+              "op": "contains",
+              "value": "minecraft:item / irongrate:iron_grate]"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "nonnull"
+            }
+          ]
+        },
+        {
+          "owner": "com.rinke_.irongrate.block.IronGrateBlock",
+          "member": "appendProperties",
+          "descriptor": "(Lnet/minecraft/state/StateManager$Builder;)V",
+          "versions": "<26.1",
+          "expect": [
+            {
+              "path": "arg0",
+              "op": "nonnull"
+            }
+          ]
+        },
+        {
+          "owner": "com.rinke_.irongrate.block.IronGrateBlock",
+          "member": "createBlockStateDefinition",
+          "descriptor": "(Lnet/minecraft/world/level/block/state/StateDefinition$Builder;)V",
+          "versions": ">=26.1",
+          "expect": [
+            {
+              "path": "arg0",
+              "op": "nonnull"
+            }
+          ]
+        },
+        {
+          "owner": "net.fabricmc.fabric.impl.blockrenderlayer.BlockRenderLayerMapImpl",
+          "member": "putBlock",
+          "descriptor": "(Lnet/minecraft/block/Block;Lnet/minecraft/client/render/RenderLayer;)V",
+          "versions": "<1.21.6",
+          "when": [
+            {
+              "path": "arg0",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "arg1",
+              "op": "contains",
+              "value": "RenderType[cutout:"
+            }
+          ]
+        },
+        {
+          "owner": "net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap",
+          "member": "putBlock",
+          "descriptor": "(Lnet/minecraft/block/Block;Lnet/minecraft/client/render/BlockRenderLayer;)V",
+          "versions": ">=1.21.6 <26.1",
+          "when": [
+            {
+              "path": "arg0",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "arg1",
+              "op": "equals",
+              "value": "CUTOUT"
+            }
+          ]
+        }
+      ],
+      "proves": [
+        "settings.create",
+        "settings.of",
+        "field.Registries.BLOCK",
+        "field.Registries.ITEM",
+        "field.RegistryKeys.BLOCK",
+        "field.BuiltInRegistries.BLOCK",
+        "field.BuiltInRegistries.ITEM",
+        "field.Registries.BLOCK.key",
+        "field.BlockRenderLayerMap.INSTANCE",
+        "method.RenderLayer.getCutout",
+        "field.BlockRenderLayer.CUTOUT"
+      ],
+      "note": "Probes are live from preLaunch, before onInitialize, so ModBlocks' static init is observed. Every vanilla probe is gated on the grate's id. Registry.toString is `Registry[ResourceKey[minecraft:root / minecraft:block] (Stable)]`, hence the `/ minecraft:block]` gate; the block-registry return is the registered Block, whose toString is Block{irongrate:iron_grate}. The item return is checked nonnull only: the Block is not registered yet at that point (item goes first), so nothing on it may be evaluated - Block/Item translation keys are cached lazily and reading them early would poison them. Settings.create()/Properties.of() take no arguments and cannot be told apart from vanilla calls, so they are proven by registration succeeding. The <1.21.6 render-layer probe sits on Fabric's BlockRenderLayerMapImpl because the API method is an interface method (INSTANCE.putBlock); RenderLayer.toString is RenderType[cutout:...] (verified in 1.21 bytecode), BlockRenderLayer is an enum without toString. Render-layer probes are client-only; on 26.x no render layer is declared at all (vanilla resolves it). Descriptors verified against the yarn and Mojang jars."
+    },
+    {
       "id": "place.dry",
       "instruction": "Place an iron grate on dry ground.",
       "judge": "auto",
@@ -1071,7 +1430,11 @@
           ]
         }
       ],
-      "note": "No `when` on purpose: this action and place.water are told apart by the result, so a wet placement must simply not count here rather than fail it. BlockState.toString renders as Block{irongrate:iron_grate}[waterlogged=false], so the substring match is the stable assertion. Descriptor verified identical across all seven yarn versions."
+      "note": "No `when` on purpose: this action and place.water are told apart by the result, so a wet placement must simply not count here rather than fail it. BlockState.toString renders as Block{irongrate:iron_grate}[waterlogged=false], so the substring match is the stable assertion. Descriptor verified identical across all seven yarn versions.",
+      "proves": [
+        "ctor.BlockItem",
+        "ctor.BlockItem.mojang"
+      ]
     },
     {
       "id": "place.water",
@@ -1145,7 +1508,13 @@
           ]
         }
       ],
-      "note": "getFluidState is gated with `when` because it is also called constantly for dry grates, including ones left in the world by place.dry. Gated on the incoming state it becomes a real assertion: a waterlogged grate that reports a non-water fluid is a genuine bug and should go red. FluidState.toString renders as Fluid{minecraft:water}[...]."
+      "note": "getFluidState is gated with `when` because it is also called constantly for dry grates, including ones left in the world by place.dry. Gated on the incoming state it becomes a real assertion: a waterlogged grate that reports a non-water fluid is a genuine bug and should go red. FluidState.toString renders as Fluid{minecraft:water}[...].",
+      "proves": [
+        "field.Properties.WATERLOGGED",
+        "field.BlockStateProperties.WATERLOGGED",
+        "method.FlowableFluid.getStill",
+        "method.FlowingFluid.getSource"
+      ]
     },
     {
       "id": "side.hidden",
@@ -1259,7 +1628,14 @@
           ]
         }
       ],
-      "note": "Three version shapes - this is the one function in the mod whose descriptor changes inside the yarn layer, at 1.21.2. Gated on an incoming waterlogged state, so it ignores the dry grates from place.dry and asserts the real invariant: a neighbour update must not silently drain the block. It still cannot prove the water LOOKS right."
+      "note": "Three version shapes - this is the one function in the mod whose descriptor changes inside the yarn layer, at 1.21.2. Gated on an incoming waterlogged state, so it ignores the dry grates from place.dry and asserts the real invariant: a neighbour update must not silently drain the block. It still cannot prove the water LOOKS right.",
+      "proves": [
+        "method.Fluid.getTickRate",
+        "method.Fluid.getTickDelay",
+        "method.WorldAccess.scheduleFluidTick",
+        "method.ScheduledTickView.scheduleFluidTick",
+        "method.ScheduledTickAccess.scheduleTick"
+      ]
     },
     {
       "id": "render.seethrough",
@@ -1315,9 +1691,271 @@
               "value": "1.0"
             }
           ]
+        },
+        {
+          "owner": "net.minecraft.block.AbstractBlock$AbstractBlockState",
+          "member": "isOpaque",
+          "descriptor": "()Z",
+          "versions": "<26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "false"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase",
+          "member": "canOcclude",
+          "descriptor": "()Z",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "false"
+            }
+          ]
         }
       ],
-      "note": "No `when` needed: both overrides return a constant regardless of state, so every call matches. String.valueOf(1.0F) is \"1.0\". These two are the only probes here that would catch a regression without any particular player action - they fire as soon as a grate is on screen."
+      "note": "No `when` needed: both overrides return a constant regardless of state, so every call matches. String.valueOf(1.0F) is \"1.0\". These two are the only probes here that would catch a regression without any particular player action - they fire as soon as a grate is on screen.",
+      "proves": [
+        "settings.nonOpaque",
+        "settings.noOcclusion"
+      ]
+    },
+    {
+      "id": "inside.clear",
+      "instruction": "Stand inside an iron grate: place grates around and above your head, or /tp into one. You take no suffocation damage and there is no in-wall screen overlay.",
+      "judge": "auto",
+      "probes": [
+        {
+          "owner": "net.minecraft.block.AbstractBlock$AbstractBlockState",
+          "member": "shouldSuffocate",
+          "descriptor": "(Lnet/minecraft/world/BlockView;Lnet/minecraft/util/math/BlockPos;)Z",
+          "versions": "<26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "false"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase",
+          "member": "isSuffocating",
+          "descriptor": "(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "false"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.block.AbstractBlock$AbstractBlockState",
+          "member": "shouldBlockVision",
+          "descriptor": "(Lnet/minecraft/world/BlockView;Lnet/minecraft/util/math/BlockPos;)Z",
+          "versions": "<26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "false"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase",
+          "member": "isViewBlocking",
+          "descriptor": "(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z",
+          "versions": ">=26.1 <26.3",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "false"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase",
+          "member": "isViewBlocking",
+          "descriptor": "(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/AABB;)Z",
+          "versions": ">=26.3",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "false"
+            }
+          ]
+        }
+      ],
+      "proves": [
+        "settings.suffocates",
+        "settings.isSuffocating",
+        "settings.blockVision",
+        "settings.isViewBlocking.26_1",
+        "settings.isViewBlocking.26_3"
+      ],
+      "note": "MEASURED BOUNDARY: BlockStateBase.isViewBlocking gains an AABB parameter at 26.3 (BlockGetter, BlockPos, AABB), alongside the Properties-side predicate change already recorded on the settings.isViewBlocking hooks. Both state checks are queried every tick while an entity/camera overlaps the block, gated on the grate state."
+    },
+    {
+      "id": "redstone.noconduct",
+      "instruction": "Place redstone dust on the ground right next to an iron grate and power it with a lever. The grate must not carry the signal on (it is not a redstone conductor).",
+      "judge": "auto",
+      "probes": [
+        {
+          "owner": "net.minecraft.block.AbstractBlock$AbstractBlockState",
+          "member": "isSolidBlock",
+          "descriptor": "(Lnet/minecraft/world/BlockView;Lnet/minecraft/util/math/BlockPos;)Z",
+          "versions": "<26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "false"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase",
+          "member": "isRedstoneConductor",
+          "descriptor": "(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "false"
+            }
+          ]
+        }
+      ],
+      "proves": [
+        "settings.solidBlock",
+        "settings.isRedstoneConductor"
+      ],
+      "note": "Redstone power lookups ask every neighbour whether it is a conductor (World.getEmittedRedstonePower -> isSolidBlock), so powered dust beside a grate queries the grate directly. Also hit by other neighbour checks; all gated calls must agree."
+    },
+    {
+      "id": "spawn.blocked",
+      "instruction": "Build a dark, roofed floor of iron grates (at least 5x5, light level 0) and wait nearby at night. No mob may spawn on the grates.",
+      "judge": "auto",
+      "probes": [
+        {
+          "owner": "net.minecraft.block.AbstractBlock$AbstractBlockState",
+          "member": "allowsSpawning",
+          "descriptor": "(Lnet/minecraft/world/BlockView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/entity/EntityType;)Z",
+          "versions": "<26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "false"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase",
+          "member": "isValidSpawn",
+          "descriptor": "(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntityType;)Z",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "false"
+            }
+          ]
+        }
+      ],
+      "proves": [
+        "settings.allowsSpawning",
+        "settings.isValidSpawn"
+      ],
+      "note": "Natural spawning asks the block under each candidate position whether it allows spawning; a grate floor in the dark gets asked constantly. Turns 'nothing spawned' into a direct observation."
+    },
+    {
+      "id": "map.color",
+      "instruction": "Make a map of an area with iron grates on the surface. The grates must show as iron gray on the map.",
+      "judge": "human",
+      "proves": [
+        "settings.mapColor",
+        "settings.mapColor.mojang"
+      ],
+      "note": "Kept human on purpose: getMapColor returns a MapColor with no toString (Object@hash) and no zero-argument accessor the path syntax can reach, so the colour cannot be compared. Would become auto if paths could read a field (MapColor.id == 6 for IRON_GRAY / METAL)."
     },
     {
       "id": "recipe.unlock",
@@ -1714,11 +2352,53 @@
               "value": "1 irongrate:iron_grate"
             }
           ]
+        },
+        {
+          "owner": "net.minecraft.block.AbstractBlock$AbstractBlockState",
+          "member": "getHardness",
+          "descriptor": "(Lnet/minecraft/world/BlockView;Lnet/minecraft/util/math/BlockPos;)F",
+          "versions": "<26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "equals",
+              "value": "3.0"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase",
+          "member": "getDestroySpeed",
+          "descriptor": "(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)F",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "equals",
+              "value": "3.0"
+            }
+          ]
         }
       ],
       "proves": [
         "feature.loot_table.block",
-        "feature.tag.mineable_pickaxe"
+        "feature.tag.mineable_pickaxe",
+        "settings.strength",
+        "settings.strength.mojang"
       ],
       "note": "Static method, arg0 = the BlockState. Vanilla only calls this when the player can harvest the block, and a requiresTool block is only harvestable with a tool its mineable tag accepts - so a drop here proves the pickaxe tag as well as the loot table. Note the Mojang tool parameter is ItemInstance, not ItemStack."
     },
@@ -1774,21 +2454,104 @@
               "op": "false"
             }
           ]
+        },
+        {
+          "owner": "net.minecraft.block.AbstractBlock$AbstractBlockState",
+          "member": "isToolRequired",
+          "descriptor": "()Z",
+          "versions": "<26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "true"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase",
+          "member": "requiresCorrectToolForDrops",
+          "descriptor": "()Z",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "true"
+            }
+          ]
         }
       ],
       "proves": [
-        "feature.tag.needs_stone_tool"
+        "feature.tag.needs_stone_tool",
+        "settings.requiresTool",
+        "settings.requiresCorrectToolForDrops"
       ],
       "note": "Turns the absence (no drop) into a direct observation: the harvest check itself returning false for a wooden pickaxe. Called every tick while mining, but gated on both the block and the held item, so every gated call must agree. getMainHandStack / getMainHandItem are declared on LivingEntity and reached through inheritance."
     },
     {
       "id": "item.texture",
-      "instruction": "Look at the iron grate in your hotbar and inventory. It should show the grate texture, not a purple-and-black missing-model checker.",
+      "instruction": "Look at the iron grate in your hotbar and inventory. It should show the grate texture, not a purple-and-black missing-model checker. Hover it: the name must read \"Iron Grate\" (the translation key is checked automatically).",
       "judge": "human",
-      "probes": [],
+      "probes": [
+        {
+          "owner": "net.minecraft.item.Item",
+          "member": "getTranslationKey",
+          "descriptor": "()Ljava/lang/String;",
+          "versions": ">=1.21.2 <26.1",
+          "when": [
+            {
+              "path": "return",
+              "op": "contains",
+              "value": "irongrate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "equals",
+              "value": "block.irongrate.iron_grate"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.world.item.Item",
+          "member": "getDescriptionId",
+          "descriptor": "()Ljava/lang/String;",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "return",
+              "op": "contains",
+              "value": "irongrate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return",
+              "op": "equals",
+              "value": "block.irongrate.iron_grate"
+            }
+          ]
+        }
+      ],
       "proves": [
         "feature.itemmodel.legacy_path",
-        "feature.itemmodel.modern_path"
+        "feature.itemmodel.modern_path",
+        "item.settings.useBlockPrefixedTranslationKey",
+        "item.settings.useBlockDescriptionPrefix"
       ],
       "note": "HUMAN, and why: item model lookup happens once at resource reload and a missing model resolves to a fallback model silently - no exception, and no once-per-player-action function that returns something identifying the failure. If the harness ever reads the resource-reload log for missing-model lines, this becomes auto."
     },
