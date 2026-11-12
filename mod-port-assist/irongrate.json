@@ -1399,6 +1399,28 @@
       "note": "Probes are live from preLaunch, before onInitialize, so ModBlocks' static init is observed. Every vanilla probe is gated on the grate's id. Registry.toString is `Registry[ResourceKey[minecraft:root / minecraft:block] (Stable)]`, hence the `/ minecraft:block]` gate; the block-registry return is the registered Block, whose toString is Block{irongrate:iron_grate}. The item return is checked nonnull only: the Block is not registered yet at that point (item goes first), so nothing on it may be evaluated - Block/Item translation keys are cached lazily and reading them early would poison them. Settings.create()/Properties.of() take no arguments and cannot be told apart from vanilla calls, so they are proven by registration succeeding. The <1.21.6 render-layer probe sits on Fabric's BlockRenderLayerMapImpl because the API method is an interface method (INSTANCE.putBlock); RenderLayer.toString is RenderType[cutout:...] (verified in 1.21 bytecode), BlockRenderLayer is an enum without toString. Render-layer probes are client-only; on 26.x no render layer is declared at all (vanilla resolves it). Descriptors verified against the yarn and Mojang jars."
     },
     {
+      "id": "world.open",
+      "instruction": "Open or create a singleplayer world.",
+      "judge": "auto",
+      "probes": [
+        {
+          "owner": "net.minecraft.server.MinecraftServer",
+          "member": "loadWorld",
+          "descriptor": "()V",
+          "versions": "<26.1",
+          "expect": []
+        },
+        {
+          "owner": "net.minecraft.server.MinecraftServer",
+          "member": "loadLevel",
+          "descriptor": "()V",
+          "versions": ">=26.1",
+          "expect": []
+        }
+      ],
+      "note": "Covers the ExampleMixin target. Empty expect: the method running is the assertion, and it would not exist under this name if the mixin target had moved. Fires after preLaunch, so it is watched."
+    },
+    {
       "id": "place.dry",
       "instruction": "Place an iron grate on dry ground.",
       "judge": "auto",
@@ -1515,6 +1537,60 @@
         "method.FlowableFluid.getStill",
         "method.FlowingFluid.getSource"
       ]
+    },
+    {
+      "id": "place.sound",
+      "instruction": "Place an iron grate. It should sound like a copper grate.",
+      "judge": "auto",
+      "probes": [
+        {
+          "owner": "net.minecraft.block.AbstractBlock$AbstractBlockState",
+          "member": "getSoundGroup",
+          "descriptor": "()Lnet/minecraft/sound/BlockSoundGroup;",
+          "versions": "<26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return.getPlaceSound.id",
+              "op": "equals",
+              "value": "minecraft:block.copper_grate.place"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase",
+          "member": "getSoundType",
+          "descriptor": "()Lnet/minecraft/world/level/block/SoundType;",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return.getPlaceSound.location",
+              "op": "equals",
+              "value": "minecraft:block.copper_grate.place"
+            }
+          ]
+        }
+      ],
+      "proves": [
+        "settings.sounds",
+        "settings.sound",
+        "field.BlockSoundGroup.COPPER_GRATE",
+        "field.SoundType.COPPER_GRATE"
+      ],
+      "note": "Gated on the grate state, so step/break/hit lookups count too and must all agree. `id` is a field on 1.21-1.21.1 (SoundEvent is a class, getId() exists only there) and a record accessor from 1.21.2; the path segment resolves either. Mojang name is `location`. The id string block.copper_grate.place is verified in both SoundEvents classes."
     },
     {
       "id": "side.hidden",
@@ -1950,12 +2026,54 @@
     {
       "id": "map.color",
       "instruction": "Make a map of an area with iron grates on the surface. The grates must show as iron gray on the map.",
-      "judge": "human",
+      "judge": "auto",
       "proves": [
         "settings.mapColor",
         "settings.mapColor.mojang"
       ],
-      "note": "Kept human on purpose: getMapColor returns a MapColor with no toString (Object@hash) and no zero-argument accessor the path syntax can reach, so the colour cannot be compared. Would become auto if paths could read a field (MapColor.id == 6 for IRON_GRAY / METAL)."
+      "note": "MapColor has no toString, so the path reads its public `id` field. IRON_GRAY (yarn) and METAL (Mojang) are the same colour, id 6 (0xA7A7A7), verified in the 1.21 and 26.3 MapColor static init. Queried whenever a held map redraws the area.",
+      "probes": [
+        {
+          "owner": "net.minecraft.block.AbstractBlock$AbstractBlockState",
+          "member": "getMapColor",
+          "descriptor": "(Lnet/minecraft/world/BlockView;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/MapColor;",
+          "versions": "<26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return.id",
+              "op": "equals",
+              "value": "6"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase",
+          "member": "getMapColor",
+          "descriptor": "(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/MapColor;",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return.id",
+              "op": "equals",
+              "value": "6"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "recipe.unlock",
