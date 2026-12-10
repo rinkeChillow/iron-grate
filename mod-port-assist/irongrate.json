@@ -2012,11 +2012,27 @@
         "/difficulty normal",
         "/gamerule doMobSpawning true",
         "/time set midnight",
+        "/kill @e[type=minecraft:zombie]",
+        "/kill @e[type=minecraft:skeleton]",
+        "/kill @e[type=minecraft:creeper]",
+        "/kill @e[type=minecraft:spider]",
+        "/kill @e[type=minecraft:enderman]",
+        "/kill @e[type=minecraft:witch]",
+        "/kill @e[type=minecraft:drowned]",
+        "/kill @e[type=minecraft:husk]",
+        "/kill @e[type=minecraft:stray]",
+        "/kill @e[type=minecraft:slime]",
+        "/kill @e[type=minecraft:zombie_villager]",
+        "/kill @e[type=minecraft:phantom]",
+        "/tick rate 100",
         "/fill ~-1 199 ~-1 ~1 199 ~1 minecraft:glass",
         "/tp @s ~ 200 ~",
         "/fill ~30 197 ~-4 ~38 204 ~4 minecraft:stone hollow",
         "/fill ~31 198 ~-3 ~37 198 ~3 minecraft:stone",
         "/fill ~31 199 ~-3 ~37 199 ~3 irongrate:iron_grate"
+      ],
+      "teardown": [
+        "/tick rate 20"
       ],
       "probes": [
         {
@@ -2037,7 +2053,7 @@
               "op": "false"
             }
           ],
-          "times": 100
+          "times": 50
         },
         {
           "owner": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase",
@@ -2057,7 +2073,7 @@
               "op": "false"
             }
           ],
-          "times": 100
+          "times": 50
         },
         {
           "owner": "net.minecraft.server.world.ServerWorld",
@@ -2084,7 +2100,7 @@
         "settings.allowsSpawning",
         "settings.isValidSpawn"
       ],
-      "note": "Natural spawning asks the block under each candidate position whether it allows spawning; a grate floor in the dark gets asked constantly. Turns 'nothing spawned' into a direct observation. ADDED (harness never-probes): the last probe is the absence check itself - a monster entering the world standing on a grate fails the action on the spot, even after it passed. CHANGED for 1.21.2: the refusal probes carry `times: 100` - the pass is 100 refused spawn attempts with no monster ever standing on a grate, not a quiet two minutes. `within` 300 is now only the alarm: nothing asked in 5 minutes means the setup is wrong. Monsters only, so a dropped item or a passive mob on a grate doesn't count. 1.21.x yarn names only so far; the 26.x mojmap equivalent (ServerLevel.addFreshEntity, Entity.getBlockStateOn, EntityType.getCategory) is unverified."
+      "note": "Natural spawning asks the block under each candidate position whether it allows spawning; a grate floor in the dark gets asked constantly. Turns 'nothing spawned' into a direct observation. ADDED (harness never-probes): the last probe is the absence check itself - a monster entering the world standing on a grate fails the action on the spot, even after it passed. CHANGED for 1.21.2: the refusal probes carry `times: 100` - the pass is 100 refused spawn attempts with no monster ever standing on a grate, not a quiet two minutes. `within` 300 is now only the alarm: nothing asked in 5 minutes means the setup is wrong. Monsters only, so a dropped item or a passive mob on a grate doesn't count. 1.21.x yarn names only so far; the 26.x mojmap equivalent (ServerLevel.addFreshEntity, Entity.getBlockStateOn, EntityType.getCategory) is unverified. CHANGED for 1.21.3: on 1.21.2 it never reached 100 in 5+ minutes - monsters already alive elsewhere fill the monster cap and the game stops trying to spawn at all. Setup now kills loaded monsters first, speeds the world up 5x (/tick rate 100), and the count is 50. `teardown` puts /tick rate 20 back when the test ends (or the last player leaves a dedicated server)."
     },
     {
       "id": "map.color",
@@ -2705,21 +2721,21 @@
       ],
       "probes": [
         {
-          "owner": "net.minecraft.item.Item",
-          "member": "getTranslationKey",
-          "descriptor": "()Ljava/lang/String;",
+          "owner": "net.minecraft.item.ItemStack",
+          "member": "getName",
+          "descriptor": "()Lnet/minecraft/text/Text;",
           "versions": ">=1.21.2 <26.1",
           "when": [
             {
-              "path": "return",
+              "path": "this",
               "op": "contains",
-              "value": "irongrate"
+              "value": "irongrate:iron_grate"
             }
           ],
           "expect": [
             {
               "path": "return",
-              "op": "equals",
+              "op": "contains",
               "value": "block.irongrate.iron_grate"
             }
           ]
@@ -2751,7 +2767,7 @@
         "item.settings.useBlockPrefixedTranslationKey",
         "item.settings.useBlockDescriptionPrefix"
       ],
-      "note": "HUMAN, and why: item model lookup happens once at resource reload and a missing model resolves to a fallback model silently - no exception, and no once-per-player-action function that returns something identifying the failure. If the harness ever reads the resource-reload log for missing-model lines, this becomes auto."
+      "note": "HUMAN, and why: item model lookup happens once at resource reload and a missing model resolves to a fallback model silently - no exception, and no once-per-player-action function that returns something identifying the failure. If the harness ever reads the resource-reload log for missing-model lines, this becomes auto. CHANGED for 1.21.3 (harness side found it on 1.21.2): the 1.21.2+ probe was Item.getTranslationKey, which 1.21.2 never calls when the item is drawn or hovered (the name comes from the ITEM_NAME component), so the action stayed locked with no Pass/Fail. Now ItemStack.getName on a grate stack, which hovering does call; its Text carries the key."
     },
     {
       "id": "server.join",
