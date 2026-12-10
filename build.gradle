@@ -24,6 +24,21 @@ fabricApi {
 	}
 }
 
+// The dedicated server gets its own game folder. Client and server both remap mods into
+// <runDir>/.fabric/processedMods, and a running server holds those jars locked, so a client
+// started next to it from the same folder fails with "Failed to remap mods".
+loom {
+	runs {
+		server {
+			runDir "run-server"
+		}
+		// Fixed dev name so op on the dev server sticks between launches.
+		client {
+			programArgs "--username", "rinke"
+		}
+	}
+}
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

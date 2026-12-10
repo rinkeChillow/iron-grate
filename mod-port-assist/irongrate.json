@@ -1424,6 +1424,9 @@
       "id": "place.dry",
       "instruction": "Place an iron grate on dry ground.",
       "judge": "auto",
+      "items": [
+        "irongrate:iron_grate 4"
+      ],
       "probes": [
         {
           "owner": "com.rinke_.irongrate.block.IronGrateBlock",
@@ -1462,6 +1465,10 @@
       "id": "place.water",
       "instruction": "Place an iron grate directly into a water source block. It should fill with water, not displace it.",
       "judge": "auto",
+      "items": [
+        "irongrate:iron_grate 4",
+        "minecraft:water_bucket"
+      ],
       "probes": [
         {
           "owner": "com.rinke_.irongrate.block.IronGrateBlock",
@@ -1542,6 +1549,9 @@
       "id": "place.sound",
       "instruction": "Place an iron grate. It should sound like a copper grate.",
       "judge": "auto",
+      "items": [
+        "irongrate:iron_grate 4"
+      ],
       "probes": [
         {
           "owner": "net.minecraft.block.AbstractBlock$AbstractBlockState",
@@ -1596,6 +1606,9 @@
       "id": "side.hidden",
       "instruction": "Place two iron grates against each other and look at the seam. The shared face should not be drawn - you should not see a doubled grate pattern where they touch.",
       "judge": "human",
+      "items": [
+        "irongrate:iron_grate 4"
+      ],
       "probes": [
         {
           "owner": "com.rinke_.irongrate.block.IronGrateBlock",
@@ -1642,6 +1655,11 @@
       "id": "water.flows",
       "instruction": "Waterlog a grate, then break a block next to it so the water around it updates. The water should keep flowing through, and the grate should stay waterlogged.",
       "judge": "auto",
+      "items": [
+        "irongrate:iron_grate 4",
+        "minecraft:water_bucket",
+        "minecraft:stone_pickaxe"
+      ],
       "probes": [
         {
           "owner": "com.rinke_.irongrate.block.IronGrateBlock",
@@ -1717,6 +1735,9 @@
       "id": "render.seethrough",
       "instruction": "Stand so a single grate has sky or a lit area behind it. You should see through the holes, and the grate should not be darkened by ambient shading the way a solid block is.",
       "judge": "human",
+      "items": [
+        "irongrate:iron_grate 4"
+      ],
       "probes": [
         {
           "owner": "com.rinke_.irongrate.block.IronGrateBlock",
@@ -1817,6 +1838,9 @@
       "id": "inside.clear",
       "instruction": "Stand inside an iron grate: place grates around and above your head, or /tp into one. You take no suffocation damage and there is no in-wall screen overlay.",
       "judge": "auto",
+      "items": [
+        "irongrate:iron_grate 16"
+      ],
       "probes": [
         {
           "owner": "net.minecraft.block.AbstractBlock$AbstractBlockState",
@@ -1927,6 +1951,11 @@
       "id": "redstone.noconduct",
       "instruction": "Place redstone dust on the ground right next to an iron grate and power it with a lever. The grate must not carry the signal on (it is not a redstone conductor).",
       "judge": "auto",
+      "items": [
+        "irongrate:iron_grate 4",
+        "minecraft:redstone 8",
+        "minecraft:lever"
+      ],
       "probes": [
         {
           "owner": "net.minecraft.block.AbstractBlock$AbstractBlockState",
@@ -1977,6 +2006,18 @@
       "id": "spawn.blocked",
       "instruction": "Build a dark, roofed floor of iron grates (at least 5x5, light level 0) and wait nearby at night. No mob may spawn on the grates.",
       "judge": "auto",
+      "within": 120,
+      "setup": [
+        "/gamemode creative",
+        "/difficulty normal",
+        "/gamerule doMobSpawning true",
+        "/time set midnight",
+        "/fill ~-1 199 ~-1 ~1 199 ~1 minecraft:glass",
+        "/tp @s ~ 200 ~",
+        "/fill ~30 197 ~-4 ~38 204 ~4 minecraft:stone hollow",
+        "/fill ~31 198 ~-3 ~37 198 ~3 minecraft:stone",
+        "/fill ~31 199 ~-3 ~37 199 ~3 irongrate:iron_grate"
+      ],
       "probes": [
         {
           "owner": "net.minecraft.block.AbstractBlock$AbstractBlockState",
@@ -2015,18 +2056,42 @@
               "op": "false"
             }
           ]
+        },
+        {
+          "owner": "net.minecraft.server.world.ServerWorld",
+          "member": "spawnEntity",
+          "descriptor": "(Lnet/minecraft/entity/Entity;)Z",
+          "versions": "<26.1",
+          "never": true,
+          "when": [
+            {
+              "path": "arg0.getType.getSpawnGroup",
+              "op": "equals",
+              "value": "MONSTER"
+            },
+            {
+              "path": "arg0.getSteppingBlockState",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": []
         }
       ],
       "proves": [
         "settings.allowsSpawning",
         "settings.isValidSpawn"
       ],
-      "note": "Natural spawning asks the block under each candidate position whether it allows spawning; a grate floor in the dark gets asked constantly. Turns 'nothing spawned' into a direct observation."
+      "note": "Natural spawning asks the block under each candidate position whether it allows spawning; a grate floor in the dark gets asked constantly. Turns 'nothing spawned' into a direct observation. ADDED (harness never-probes): the last probe is the absence check itself - a monster entering the world standing on a grate fails the action on the spot, even after it passed. `within` 120 means the pass also needs two minutes from joining (or pressing Setup) with no such spawn. Monsters only, so a dropped item or a passive mob on a grate doesn't count. 1.21.x yarn names only so far; the 26.x mojmap equivalent (ServerLevel.addFreshEntity, Entity.getBlockStateOn, EntityType.getCategory) is unverified."
     },
     {
       "id": "map.color",
       "instruction": "Make a map of an area with iron grates on the surface. The grates must show as iron gray on the map.",
       "judge": "auto",
+      "items": [
+        "irongrate:iron_grate 32",
+        "minecraft:map"
+      ],
       "proves": [
         "settings.mapColor",
         "settings.mapColor.mojang"
@@ -2084,6 +2149,10 @@
         "/recipe take @s irongrate:iron_grate_from_stonecutting",
         "/advancement revoke @s only irongrate:recipes/building_blocks/iron_grate",
         "/advancement revoke @s only irongrate:recipes/building_blocks/iron_grate_from_stonecutting"
+      ],
+      "items": [
+        "minecraft:iron_ingot",
+        "minecraft:iron_block"
       ],
       "probes": [
         {
@@ -2246,6 +2315,10 @@
       "id": "craft.result",
       "instruction": "Put 4 iron ingots in a ring (empty centre) in a crafting table. An iron grate should appear in the result slot.",
       "judge": "auto",
+      "items": [
+        "minecraft:iron_ingot 4",
+        "minecraft:crafting_table"
+      ],
       "probes": [
         {
           "owner": "net.minecraft.recipe.ShapedRecipe",
@@ -2298,6 +2371,10 @@
       "id": "stonecut.result",
       "instruction": "Put an iron block in a stonecutter and select the iron grate. The result slot should show 4 iron grates.",
       "judge": "auto",
+      "items": [
+        "minecraft:iron_block",
+        "minecraft:stonecutter"
+      ],
       "probes": [
         {
           "owner": "net.minecraft.recipe.CuttingRecipe",
@@ -2420,6 +2497,10 @@
       "id": "mine.drops",
       "instruction": "Mine an iron grate with a stone (or better) pickaxe. It should drop itself.",
       "judge": "auto",
+      "items": [
+        "irongrate:iron_grate 2",
+        "minecraft:stone_pickaxe"
+      ],
       "probes": [
         {
           "owner": "net.minecraft.block.Block",
@@ -2514,6 +2595,10 @@
       "id": "mine.wooden",
       "instruction": "Try to mine an iron grate with a wooden pickaxe. It should break slowly and drop nothing.",
       "judge": "auto",
+      "items": [
+        "irongrate:iron_grate 2",
+        "minecraft:wooden_pickaxe"
+      ],
       "probes": [
         {
           "owner": "net.minecraft.entity.player.PlayerEntity",
@@ -2613,6 +2698,9 @@
       "id": "item.texture",
       "instruction": "Look at the iron grate in your hotbar and inventory. It should show the grate texture, not a purple-and-black missing-model checker. Hover it: the name must read \"Iron Grate\" (the translation key is checked automatically).",
       "judge": "human",
+      "items": [
+        "irongrate:iron_grate"
+      ],
       "probes": [
         {
           "owner": "net.minecraft.item.Item",
@@ -2667,6 +2755,9 @@
       "id": "server.join",
       "instruction": "Start a dedicated server with Iron Grate, join it, and craft or creative-pick an iron grate. It must work and must not disconnect you.",
       "judge": "human",
+      "items": [
+        "irongrate:iron_grate"
+      ],
       "probes": [],
       "proves": [
         "feature.environment.both_sides"
