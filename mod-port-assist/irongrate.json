@@ -2006,7 +2006,7 @@
       "id": "spawn.blocked",
       "instruction": "Build a dark, roofed floor of iron grates (at least 5x5, light level 0) and wait nearby at night. No mob may spawn on the grates.",
       "judge": "auto",
-      "within": 120,
+      "within": 300,
       "setup": [
         "/gamemode creative",
         "/difficulty normal",
@@ -2036,7 +2036,8 @@
               "path": "return",
               "op": "false"
             }
-          ]
+          ],
+          "times": 100
         },
         {
           "owner": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase",
@@ -2055,7 +2056,8 @@
               "path": "return",
               "op": "false"
             }
-          ]
+          ],
+          "times": 100
         },
         {
           "owner": "net.minecraft.server.world.ServerWorld",
@@ -2082,7 +2084,7 @@
         "settings.allowsSpawning",
         "settings.isValidSpawn"
       ],
-      "note": "Natural spawning asks the block under each candidate position whether it allows spawning; a grate floor in the dark gets asked constantly. Turns 'nothing spawned' into a direct observation. ADDED (harness never-probes): the last probe is the absence check itself - a monster entering the world standing on a grate fails the action on the spot, even after it passed. `within` 120 means the pass also needs two minutes from joining (or pressing Setup) with no such spawn. Monsters only, so a dropped item or a passive mob on a grate doesn't count. 1.21.x yarn names only so far; the 26.x mojmap equivalent (ServerLevel.addFreshEntity, Entity.getBlockStateOn, EntityType.getCategory) is unverified."
+      "note": "Natural spawning asks the block under each candidate position whether it allows spawning; a grate floor in the dark gets asked constantly. Turns 'nothing spawned' into a direct observation. ADDED (harness never-probes): the last probe is the absence check itself - a monster entering the world standing on a grate fails the action on the spot, even after it passed. CHANGED for 1.21.2: the refusal probes carry `times: 100` - the pass is 100 refused spawn attempts with no monster ever standing on a grate, not a quiet two minutes. `within` 300 is now only the alarm: nothing asked in 5 minutes means the setup is wrong. Monsters only, so a dropped item or a passive mob on a grate doesn't count. 1.21.x yarn names only so far; the 26.x mojmap equivalent (ServerLevel.addFreshEntity, Entity.getBlockStateOn, EntityType.getCategory) is unverified."
     },
     {
       "id": "map.color",
