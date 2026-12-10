@@ -1655,6 +1655,7 @@
       "id": "water.flows",
       "instruction": "Waterlog a grate, then break a block next to it so the water around it updates. The water should keep flowing through, and the grate should stay waterlogged.",
       "judge": "auto",
+      "gamemode": "survival",
       "items": [
         "irongrate:iron_grate 4",
         "minecraft:water_bucket",
@@ -2515,6 +2516,7 @@
       "id": "mine.drops",
       "instruction": "Mine an iron grate with a stone (or better) pickaxe. It should drop itself.",
       "judge": "auto",
+      "gamemode": "survival",
       "items": [
         "irongrate:iron_grate 2",
         "minecraft:stone_pickaxe"
@@ -2613,6 +2615,7 @@
       "id": "mine.wooden",
       "instruction": "Try to mine an iron grate with a wooden pickaxe. It should break slowly and drop nothing.",
       "judge": "auto",
+      "gamemode": "survival",
       "items": [
         "irongrate:iron_grate 2",
         "minecraft:wooden_pickaxe"
