@@ -2095,13 +2095,33 @@
             }
           ],
           "expect": []
+        },
+        {
+          "owner": "net.minecraft.server.level.ServerLevel",
+          "member": "addFreshEntity",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)Z",
+          "versions": ">=26.1",
+          "never": true,
+          "when": [
+            {
+              "path": "arg0.getType.getCategory",
+              "op": "equals",
+              "value": "MONSTER"
+            },
+            {
+              "path": "arg0.getBlockStateOn",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": []
         }
       ],
       "proves": [
         "settings.allowsSpawning",
         "settings.isValidSpawn"
       ],
-      "note": "Natural spawning asks the block under each candidate position whether it allows spawning; a grate floor in the dark gets asked constantly. Turns 'nothing spawned' into a direct observation. ADDED (harness never-probes): the last probe is the absence check itself - a monster entering the world standing on a grate fails the action on the spot, even after it passed. CHANGED for 1.21.2: the refusal probes carry `times: 100` - the pass is 100 refused spawn attempts with no monster ever standing on a grate, not a quiet two minutes. `within` 300 is now only the alarm: nothing asked in 5 minutes means the setup is wrong. Monsters only, so a dropped item or a passive mob on a grate doesn't count. 1.21.x yarn names only so far; the 26.x mojmap equivalent (ServerLevel.addFreshEntity, Entity.getBlockStateOn, EntityType.getCategory) is unverified. CHANGED for 1.21.3: on 1.21.2 it never reached 100 in 5+ minutes - monsters already alive elsewhere fill the monster cap and the game stops trying to spawn at all. Setup now kills loaded monsters first, speeds the world up 5x (/tick rate 100), and the count is 50. `teardown` puts /tick rate 20 back when the test ends (or the last player leaves a dedicated server)."
+      "note": "Natural spawning asks the block under each candidate position whether it allows spawning; a grate floor in the dark gets asked constantly. Turns 'nothing spawned' into a direct observation. ADDED (harness never-probes): the last probe is the absence check itself - a monster entering the world standing on a grate fails the action on the spot, even after it passed. CHANGED for 1.21.2: the refusal probes carry `times: 100` - the pass is 100 refused spawn attempts with no monster ever standing on a grate, not a quiet two minutes. `within` 300 is now only the alarm: nothing asked in 5 minutes means the setup is wrong. Monsters only, so a dropped item or a passive mob on a grate doesn't count. 26.x never-probe is ServerLevel.addFreshEntity / Entity.getBlockStateOn / EntityType.getCategory, verified in the 26.1 and 26.3 bytecode: NaturalSpawner calls addFreshEntityWithPassengers, whose ServerLevelAccessor default runs addFreshEntity per entity; getBlockStateOn is level.getBlockState(getOnPos()); MobCategory.MONSTER exists. CHANGED for 1.21.3: on 1.21.2 it never reached 100 in 5+ minutes - monsters already alive elsewhere fill the monster cap and the game stops trying to spawn at all. Setup now kills loaded monsters first, speeds the world up 5x (/tick rate 100), and the count is 50. `teardown` puts /tick rate 20 back when the test ends (or the last player leaves a dedicated server)."
     },
     {
       "id": "map.color",
@@ -2744,21 +2764,21 @@
           ]
         },
         {
-          "owner": "net.minecraft.world.item.Item",
-          "member": "getDescriptionId",
-          "descriptor": "()Ljava/lang/String;",
+          "owner": "net.minecraft.world.item.ItemStack",
+          "member": "getHoverName",
+          "descriptor": "()Lnet/minecraft/network/chat/Component;",
           "versions": ">=26.1",
           "when": [
             {
-              "path": "return",
+              "path": "this",
               "op": "contains",
-              "value": "irongrate"
+              "value": "irongrate:iron_grate"
             }
           ],
           "expect": [
             {
               "path": "return",
-              "op": "equals",
+              "op": "contains",
               "value": "block.irongrate.iron_grate"
             }
           ]
@@ -2770,7 +2790,7 @@
         "item.settings.useBlockPrefixedTranslationKey",
         "item.settings.useBlockDescriptionPrefix"
       ],
-      "note": "HUMAN, and why: item model lookup happens once at resource reload and a missing model resolves to a fallback model silently - no exception, and no once-per-player-action function that returns something identifying the failure. If the harness ever reads the resource-reload log for missing-model lines, this becomes auto. CHANGED for 1.21.3 (harness side found it on 1.21.2): the 1.21.2+ probe was Item.getTranslationKey, which 1.21.2 never calls when the item is drawn or hovered (the name comes from the ITEM_NAME component), so the action stayed locked with no Pass/Fail. Now ItemStack.getName on a grate stack, which hovering does call; its Text carries the key."
+      "note": "HUMAN, and why: item model lookup happens once at resource reload and a missing model resolves to a fallback model silently - no exception, and no once-per-player-action function that returns something identifying the failure. If the harness ever reads the resource-reload log for missing-model lines, this becomes auto. CHANGED for 1.21.3 (harness side found it on 1.21.2): the 1.21.2+ probe was Item.getTranslationKey, which 1.21.2 never calls when the item is drawn or hovered (the name comes from the ITEM_NAME component), so the action stayed locked with no Pass/Fail. Now ItemStack.getName on a grate stack, which hovering does call; its Text carries the key. CHANGED for 26.1: the 26.x probe was Item.getDescriptionId, same dead end - verified in the 26.1 and 26.3 bytecode that ItemStack.getHoverName -> getItemName -> Item.getName(ItemStack) reads the ITEM_NAME component and never calls getDescriptionId. Now ItemStack.getHoverName."
     },
     {
       "id": "server.join",
