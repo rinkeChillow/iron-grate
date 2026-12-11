@@ -318,10 +318,21 @@
       "owner": "net.minecraft.world.level.block.state.BlockBehaviour$Properties",
       "member": "sound",
       "descriptor": "(Lnet/minecraft/world/level/block/SoundType;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;",
-      "versions": ">=26.1",
+      "versions": ">=26.1 <26.4",
       "resource": null,
       "requires": null,
       "note": null
+    },
+    {
+      "id": "settings.sound.soundset",
+      "kind": "METHOD",
+      "owner": "net.minecraft.world.level.block.state.BlockBehaviour$Properties",
+      "member": "sound",
+      "descriptor": "(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;",
+      "versions": ">=26.4",
+      "resource": null,
+      "requires": null,
+      "note": "MEASURED 26.4: SoundType is gone. Block sounds are a ResourceKey into Registries.BLOCK_SOUND_SET (data-driven, data/minecraft/block_sound_set/*.json)."
     },
     {
       "id": "settings.mapColor",
@@ -824,10 +835,21 @@
       "owner": "net.minecraft.world.level.material.FlowingFluid",
       "member": "getSource",
       "descriptor": "(Z)Lnet/minecraft/world/level/material/FluidState;",
-      "versions": ">=26.1",
+      "versions": ">=26.1 <26.4",
       "resource": null,
       "requires": null,
       "note": null
+    },
+    {
+      "id": "method.FlowingFluid.getSource.noarg",
+      "kind": "METHOD",
+      "owner": "net.minecraft.world.level.material.FlowingFluid",
+      "member": "getSource",
+      "descriptor": "()Lnet/minecraft/world/level/material/FluidState;",
+      "versions": ">=26.4",
+      "resource": null,
+      "requires": null,
+      "note": "MEASURED 26.4: getSource(boolean falling) became getSource()."
     },
     {
       "id": "method.Fluid.getTickRate",
@@ -901,10 +923,21 @@
       "owner": "net.minecraft.world.level.block.SoundType",
       "member": "COPPER_GRATE",
       "descriptor": "Lnet/minecraft/world/level/block/SoundType;",
-      "versions": ">=26.1",
+      "versions": ">=26.1 <26.4",
       "resource": null,
       "requires": null,
       "note": null
+    },
+    {
+      "id": "field.BlockSoundSets.COPPER_GRATE",
+      "kind": "FIELD",
+      "owner": "net.minecraft.world.level.block.sounds.BlockSoundSets",
+      "member": "COPPER_GRATE",
+      "descriptor": "Lnet/minecraft/resources/ResourceKey;",
+      "versions": ">=26.4",
+      "resource": null,
+      "requires": null,
+      "note": "MEASURED 26.4: replaces SoundType.COPPER_GRATE; the set's place_sound is still minecraft:block.copper_grate.place."
     },
     {
       "id": "feature.recipe.crafting_shaped.legacy",
@@ -1542,7 +1575,8 @@
         "field.Properties.WATERLOGGED",
         "field.BlockStateProperties.WATERLOGGED",
         "method.FlowableFluid.getStill",
-        "method.FlowingFluid.getSource"
+        "method.FlowingFluid.getSource",
+        "method.FlowingFluid.getSource.noarg"
       ]
     },
     {
@@ -1577,7 +1611,7 @@
           "owner": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase",
           "member": "getSoundType",
           "descriptor": "()Lnet/minecraft/world/level/block/SoundType;",
-          "versions": ">=26.1",
+          "versions": ">=26.1 <26.4",
           "when": [
             {
               "path": "this",
@@ -1592,15 +1626,37 @@
               "value": "minecraft:block.copper_grate.place"
             }
           ]
+        },
+        {
+          "owner": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase",
+          "member": "getSounds",
+          "descriptor": "(Lnet/minecraft/world/level/LevelReader;)Lnet/minecraft/world/level/block/sounds/BlockSoundSet;",
+          "versions": ">=26.4",
+          "when": [
+            {
+              "path": "this",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": [
+            {
+              "path": "return.placeSound",
+              "op": "contains",
+              "value": "minecraft:block.copper_grate.place"
+            }
+          ]
         }
       ],
       "proves": [
         "settings.sounds",
         "settings.sound",
         "field.BlockSoundGroup.COPPER_GRATE",
-        "field.SoundType.COPPER_GRATE"
+        "field.SoundType.COPPER_GRATE",
+        "settings.sound.soundset",
+        "field.BlockSoundSets.COPPER_GRATE"
       ],
-      "note": "Gated on the grate state, so step/break/hit lookups count too and must all agree. `id` is a field on 1.21-1.21.1 (SoundEvent is a class, getId() exists only there) and a record accessor from 1.21.2; the path segment resolves either. Mojang name is `location`. The id string block.copper_grate.place is verified in both SoundEvents classes."
+      "note": "Gated on the grate state, so step/break/hit lookups count too and must all agree. `id` is a field on 1.21-1.21.1 (SoundEvent is a class, getId() exists only there) and a record accessor from 1.21.2; the path segment resolves either. Mojang name is `location`. The id string block.copper_grate.place is verified in both SoundEvents classes. ADDED for 26.4: getSoundType/SoundType are gone. BlockItem.place now calls BlockState.getSounds(LevelReader) and reads the BlockSoundSet record's placeSound, an Optional<Holder<SoundEvent>>, so the probe checks that its text contains the sound id (verified in the 26.4 bytecode and data/minecraft/block_sound_set/copper_grate.json)."
     },
     {
       "id": "side.hidden",
