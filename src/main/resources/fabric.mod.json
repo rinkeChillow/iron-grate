@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "irongrate",
-	"version": "1.26.3",
+	"version": "1.26.4",
 	"name": "Iron Grate",
 	"description": "adds the iron grate block to the game, a counterpart to the copper grate block",
 	"authors": [
@@ -31,7 +31,7 @@
 	],
 	"depends": {
         "fabricloader": ">=0.17.5",
-        "minecraft": "26.3",
+        "minecraft": "26.4",
         "java": ">=25",
         "fabric-api": "*"
 	},

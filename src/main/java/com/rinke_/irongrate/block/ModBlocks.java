@@ -14,7 +14,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.resources.Identifier;
 
 public class ModBlocks {
@@ -23,7 +23,7 @@ public class ModBlocks {
                             .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(IronGrate.MOD_ID, "iron_grate")))
 
                             .strength(3.0F, 6.0F)
-                            .sound(SoundType.COPPER_GRATE)
+                            .sound(BlockSoundSets.COPPER_GRATE)
                             .mapColor(MapColor.METAL)
                             .noOcclusion()
                             .requiresCorrectToolForDrops()
