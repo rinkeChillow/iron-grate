@@ -14,7 +14,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
+//? if >=26.4 {
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.resources.Identifier;
 
 public class ModBlocks {
@@ -23,14 +27,22 @@ public class ModBlocks {
                             .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(IronGrate.MOD_ID, "iron_grate")))
 
                             .strength(3.0F, 6.0F)
+                            //? if >=26.4 {
                             .sound(BlockSoundSets.COPPER_GRATE)
+                            //?} else {
+                            /*.sound(SoundType.COPPER_GRATE)
+                            *///?}
                             .mapColor(MapColor.METAL)
                             .noOcclusion()
                             .requiresCorrectToolForDrops()
                             .isValidSpawn(Blocks::never)
                             .isRedstoneConductor(Blocks::never)
                             .isSuffocating(Blocks::never)
+                            //? if >=26.3 {
                             .isViewBlocking((state, level, pos, a) -> false)
+                            //?} else {
+                            /*.isViewBlocking(Blocks::never)
+                            *///?}
             )
     );
 

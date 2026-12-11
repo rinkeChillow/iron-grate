@@ -38,9 +38,14 @@ public class IronGrateBlock extends Block implements SimpleWaterloggedBlock {
     // tells Minecraft there is water inside the block
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED)
-                ? Fluids.WATER.getSource()
-                : super.getFluidState(state);
+        if (!state.getValue(WATERLOGGED)) {
+            return super.getFluidState(state);
+        }
+        //? if >=26.4 {
+        return Fluids.WATER.getSource();
+        //?} else {
+        /*return Fluids.WATER.getSource(false);
+        *///?}
     }
     // changes the block state to waterlogged when water is actually placed
     @Override

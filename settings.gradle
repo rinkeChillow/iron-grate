@@ -4,7 +4,25 @@ pluginManagement {
 			name = 'Fabric'
 			url = 'https://maven.fabricmc.net/'
 		}
+		maven {
+			name = 'KikuGie'
+			url = 'https://maven.kikugie.dev/releases'
+		}
 		mavenCentral()
 		gradlePluginPortal()
+	}
+}
+
+plugins {
+	id 'dev.kikugie.stonecutter' version '0.9.8'
+}
+
+// The Mojang-named 26.x layer. 1.21.x (yarn) lives on the stonecutter-1.21.x branch.
+// 26.1 covers 26.1 - 26.1.2.
+stonecutter {
+	create(rootProject) {
+		versions '26.1', '26.2', '26.3', '26.4'
+		vcsVersion = '26.4'
+		kotlinController = false
 	}
 }
