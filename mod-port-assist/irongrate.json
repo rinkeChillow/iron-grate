@@ -2849,17 +2849,161 @@
       "note": "HUMAN, and why: item model lookup happens once at resource reload and a missing model resolves to a fallback model silently - no exception, and no once-per-player-action function that returns something identifying the failure. If the harness ever reads the resource-reload log for missing-model lines, this becomes auto. CHANGED for 1.21.3 (harness side found it on 1.21.2): the 1.21.2+ probe was Item.getTranslationKey, which 1.21.2 never calls when the item is drawn or hovered (the name comes from the ITEM_NAME component), so the action stayed locked with no Pass/Fail. Now ItemStack.getName on a grate stack, which hovering does call; its Text carries the key. CHANGED for 26.1: the 26.x probe was Item.getDescriptionId, same dead end - verified in the 26.1 and 26.3 bytecode that ItemStack.getHoverName -> getItemName -> Item.getName(ItemStack) reads the ITEM_NAME component and never calls getDescriptionId. Now ItemStack.getHoverName."
     },
     {
+      "id": "creative.tab",
+      "instruction": "Open the creative inventory and look at Building Blocks. The iron grate must sit right before the chain.",
+      "judge": "auto",
+      "gamemode": "creative",
+      "probes": [
+        {
+          "owner": "net.minecraft.item.ItemGroup",
+          "member": "updateEntries",
+          "descriptor": "(Lnet/minecraft/item/ItemGroup$DisplayContext;)V",
+          "versions": "<1.21.9",
+          "when": [
+            {
+              "path": "this.getDisplayName",
+              "op": "contains",
+              "value": "itemGroup.buildingBlocks"
+            }
+          ],
+          "expect": [
+            {
+              "path": "this.getDisplayStacks",
+              "op": "contains",
+              "value": "1 irongrate:iron_grate, 1 minecraft:chain"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.item.ItemGroup",
+          "member": "updateEntries",
+          "descriptor": "(Lnet/minecraft/item/ItemGroup$DisplayContext;)V",
+          "versions": ">=1.21.9 <26.1",
+          "when": [
+            {
+              "path": "this.getDisplayName",
+              "op": "contains",
+              "value": "itemGroup.buildingBlocks"
+            }
+          ],
+          "expect": [
+            {
+              "path": "this.getDisplayStacks",
+              "op": "contains",
+              "value": "1 irongrate:iron_grate, 1 minecraft:iron_chain"
+            }
+          ]
+        },
+        {
+          "owner": "net.minecraft.world.item.CreativeModeTab",
+          "member": "buildContents",
+          "descriptor": "(Lnet/minecraft/world/item/CreativeModeTab$ItemDisplayParameters;)V",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "this.getDisplayName",
+              "op": "contains",
+              "value": "itemGroup.buildingBlocks"
+            }
+          ],
+          "expect": [
+            {
+              "path": "this.getDisplayItems",
+              "op": "contains",
+              "value": "1 irongrate:iron_grate, 1 minecraft:iron_chain"
+            }
+          ]
+        }
+      ],
+      "proves": [
+        "field.ItemGroups.BUILDING_BLOCKS",
+        "field.CreativeModeTabs.BUILDING_BLOCKS",
+        "field.Items.CHAIN",
+        "field.Items.IRON_CHAIN",
+        "event.ItemGroupEvents.modifyEntriesEvent",
+        "event.CreativeModeTabEvents.modifyOutputEvent"
+      ],
+      "note": "Checks the effect, not the call: when the Building Blocks tab finishes filling (Fabric's tab events run inside that method, before it returns), its item list must hold the grate immediately followed by the chain. The list prints as '..., 1 irongrate:iron_grate, 1 minecraft:chain, ...' (ItemStack text is count + registry id, verified in the 1.21, 1.21.6, 26.1 and 26.4 bytecode), so 'contains' checks order as well as presence. The chain's id became minecraft:iron_chain in 1.21.9 (verified in Blocks), hence two yarn probes. The tab is found by its title key itemGroup.buildingBlocks, the same in every version. Matching uses the full text, not the 140-character HUD line. The tab fills when the creative inventory opens and again when the item list has to be rebuilt."
+    },
+    {
       "id": "server.join",
-      "instruction": "Start a dedicated server with Iron Grate, join it, and craft or creative-pick an iron grate. It must work and must not disconnect you.",
-      "judge": "human",
+      "instruction": "Start a dedicated server with Iron Grate, join it, and place an iron grate. It passes when the server's grate arrives on your screen as an iron grate; it fails if the join is refused over mismatched content.",
+      "judge": "auto",
       "items": [
         "irongrate:iron_grate"
       ],
-      "probes": [],
+      "probes": [
+        {
+          "owner": "net.minecraft.client.network.ClientPlayNetworkHandler",
+          "member": "onBlockUpdate",
+          "descriptor": "(Lnet/minecraft/network/packet/s2c/play/BlockUpdateS2CPacket;)V",
+          "versions": "<26.1",
+          "when": [
+            {
+              "path": "this.getConnection.isLocal",
+              "op": "false"
+            },
+            {
+              "path": "arg0.getState",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": []
+        },
+        {
+          "owner": "net.minecraft.client.multiplayer.ClientPacketListener",
+          "member": "handleBlockUpdate",
+          "descriptor": "(Lnet/minecraft/network/protocol/game/ClientboundBlockUpdatePacket;)V",
+          "versions": ">=26.1",
+          "when": [
+            {
+              "path": "this.getConnection.isMemoryConnection",
+              "op": "false"
+            },
+            {
+              "path": "arg0.getBlockState",
+              "op": "contains",
+              "value": "irongrate:iron_grate"
+            }
+          ],
+          "expect": []
+        },
+        {
+          "owner": "net.minecraft.client.network.ClientCommonNetworkHandler",
+          "member": "createDisconnectedScreen",
+          "descriptor": "(Lnet/minecraft/network/DisconnectionInfo;)Lnet/minecraft/client/gui/screen/Screen;",
+          "versions": "<26.1",
+          "never": true,
+          "when": [
+            {
+              "path": "arg0.reason",
+              "op": "contains",
+              "value": "fabric-registry-sync"
+            }
+          ],
+          "expect": []
+        },
+        {
+          "owner": "net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl",
+          "member": "createDisconnectScreen",
+          "descriptor": "(Lnet/minecraft/network/DisconnectionDetails;)Lnet/minecraft/client/gui/screens/Screen;",
+          "versions": ">=26.1",
+          "never": true,
+          "when": [
+            {
+              "path": "arg0.reason",
+              "op": "contains",
+              "value": "fabric-registry-sync"
+            }
+          ],
+          "expect": []
+        }
+      ],
       "proves": [
         "feature.environment.both_sides"
       ],
-      "note": "HUMAN, and why: the bug this guards against (environment: client) is invisible in singleplayer, because the integrated server lives in the client JVM where the mod always loads. Only a separate server JVM shows it, and the harness is not installed server-side. A cheaper alternative the harness could do statically: read the mod's own fabric.mod.json and warn when environment is \"client\" but the mod registers blocks or items."
+      "note": "AUTO since Dec 20. Pass: a block update for an iron grate arrives over a real network connection (not the in-memory one singleplayer uses). That proves the server JVM loaded the mod and registered the block, and that the client decoded the server's block-state id back into an iron grate: Fabric's registry sync mapped the ids correctly. If the server lacks the mod, nothing arrives and the test stays open. Fail: a never-probe on the disconnect screen whose reason comes from Fabric registry sync (fabric-registry-sync-v0.unknown-remote / unknown-registry, i.e. the two sides have different content). A normal quit or a server shutdown is not counted. Verified in the 1.21, 1.21.11, 26.1 and 26.4 bytecode: getConnection on the play handler, ClientConnection.isLocal / Connection.isMemoryConnection, and the screen built in the common handler's onDisconnected(Info). The configuration-phase handler doesn't override it."
     }
   ]
 }
